@@ -1,15 +1,36 @@
-
 <script setup>
 
-defineProps({
+import { ref } from 'vue'
+
+const prezime = ref('')
+const adresa = ref('')
+const telefon = ref('')
+
+
+
+const props = defineProps({
   stavkeNarudzbe: Array,
   ukupnaKolicina: Number,
-  ukupnaCijena: Number
+  ukupnaCijena: Number,
+  porukaNarudzbe: String,
+  uspjesnaNarudzba: Boolean
 })
+
+function posaljiNarudzbu() {
+  let narudzba = {
+    prezime: prezime.value,
+    adresa: adresa.value,
+    telefon: telefon.value,
+    stavke: props.stavkeNarudzbe
+  }
+
+  emit('nastaviNarudzbu', narudzba)
+}
 
 const emit = defineEmits([
   'ocistiNarudzbu',
-  'nastaviNarudzbu'
+  'nastaviNarudzbu',
+  'obrisiStavku'
 ])
 
 // Formatiranje cijene
@@ -28,11 +49,11 @@ function formatVelicina(velicina) {
 
 <template>
 
-  <aside class="rounded-3xl border border-orange-100 bg-white p-6 shadow-sm lg:sticky lg:top-6">
+  <footer class="w-full rounded-3xl border border-orange-100 bg-white p-6 shadow-sm">
 
     <div class="mb-6 flex items-center justify-between">
       <h3 class="text-xl font-extrabold">
-        Tvoja narudžba
+        Tvoja narudžbaaaaaaaa
       </h3>
       <span class="text-2xl">🛒</span>
     </div>
@@ -80,6 +101,14 @@ function formatVelicina(velicina) {
           {{ formatCijena(stavka.cijena * stavka.kolicina) }}
         </span>
 
+        <button
+          type="button"
+          @click="emit('obrisiStavku', stavka)"
+          class="text-sm text-red-500 hover:text-red-700"
+        >
+          Obriši
+        </button>
+
       </div>
     </div>
 
@@ -102,14 +131,52 @@ function formatVelicina(velicina) {
     </div>
 
     <!-- Nastavi na narudžbu -->
+    <form @submit.prevent="posaljiNarudzbu" class="mt-6 space-y-3">
+
+    <h3 class="font-bold">Podaci za dostavu</h3>
+
+    <input
+      v-model.trim="prezime"
+      type="text"
+      placeholder="Prezime"
+      required
+      class="w-full rounded-xl border p-3"
+    />
+
+    <input
+      v-model.trim="adresa"
+      type="text"
+      placeholder="Adresa"
+      required
+      class="w-full rounded-xl border p-3"
+    />
+
+    <input
+      v-model.trim="telefon"
+      type="tel"
+      placeholder="Broj telefona"
+      required
+      class="w-full rounded-xl border p-3"
+    />
+
     <button
-      type="button"
-      :disabled="ukupnaKolicina === 0"
-      @click="emit('nastaviNarudzbu', stavkeNarudzbe)"
-      class="mt-6 w-full rounded-2xl bg-orange-500 px-5 py-4 text-sm font-bold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-40"
+      type="submit"
+      :disabled="ukupnaKolicina === 0 || !prezime || !adresa || !telefon"
+      class="w-full rounded-2xl bg-orange-500 p-4 font-bold text-white disabled:opacity-40"
     >
-      Nastavi na narudžbu
+      Pošalji narudžbu
     </button>
+
+  </form>
+
+
+  <p
+    v-if="porukaNarudzbe"
+    :class="uspjesnaNarudzba ? 'text-green-600' : 'text-red-600'"
+    class="mt-4 text-center font-bold"
+  >
+    {{ porukaNarudzbe }}
+  </p>
 
     <!-- Očisti narudžbu -->
     <button
@@ -121,6 +188,6 @@ function formatVelicina(velicina) {
       Očisti narudžbu
     </button>
 
-  </aside>
+  </footer>
 
 </template>

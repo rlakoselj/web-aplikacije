@@ -87,7 +87,7 @@
     "cijene": {
       "mala": 7.9,
       "srednja": 9.9,
-      "jumbo": 18.0
+      "jumbo": 18
     }
   },
   {
@@ -561,5 +561,20 @@
       "srednja": 10.9,
       "jumbo": null
     }
+  },
+  {
+    "naziv": "Pizza Doma",
+    "sastojci": [
+      "pomedor",
+      "sir",
+      "pršut"
+    ],
+    "image_url": null,
+    "cijene": {
+      "mala": 8,
+      "srednja": 11,
+      "jumbo": 19
+    },
+    "id": 35
   }
 ]

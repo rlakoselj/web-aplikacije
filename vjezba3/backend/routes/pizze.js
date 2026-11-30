@@ -72,22 +72,35 @@ router.get("/:naziv", async (req, res) => {
 });
 
 
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
+  try {
+    let pizze = await fs.readFile("./data/pizze.json", "utf-8");
+    let pizze_js = JSON.parse(pizze);
+
     let nova_pizza = req.body;
 
-    let pizza_postoji = pizze.find(
-        (pizza) =>
-            pizza.naziv.toLocaleLowerCase() == nova_pizza.naziv.toLocaleLowerCase()
+    let pizza_postoji = pizze_js.find(
+      (pizza) =>
+        pizza.naziv.toLowerCase() == nova_pizza.naziv.toLowerCase()
     );
-    if (pizza_postoji){
-        return res.status(409).json({message:"Pizza stin nazivon već postoji"})
+
+    if (pizza_postoji) {
+      return res.status(409).json({message: "Pizza već postoji"});
     }
 
-    //else pizza ne postoji, dodaj ju...
-    let novi_id = pizze.at(-1).id +1;
+    let novi_id = pizze_js.at(-1).id + 1;
     nova_pizza.id = novi_id;
-    pizze.push(nova_pizza);
-    return res.status(201).json({message: "pizza je dodana"});
+
+    pizze_js.push(nova_pizza);
+
+    await fs.writeFile("./data/pizze.json", JSON.stringify(pizze_js, null, 2));
+
+    return res.status(201).json({message: "Pizza je dodana"});
+
+  } catch (greskica) {
+    console.error(greskica);
+    return res.status(500).json({message: "Greška prilikom dodavanja pizze"});
+  }
 });
 
 export default router;

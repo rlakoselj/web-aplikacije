@@ -24,6 +24,23 @@ router.get("/:id", (req, res)=>{
     return res.status(200).json(trazena_narudzba)
 })
 
+//POST /narudzbe
+router.post("/", (req, res) => {
+    let nova_narudzba = req.body;
 
+    if (!nova_narudzba.prezime || !nova_narudzba.adresa || !nova_narudzba.telefon) {
+        return res.status(400).json({message: "Nisu uneseni svi podaci"});
+    }
+
+    if (!nova_narudzba.stavke || nova_narudzba.stavke.length == 0) {
+        return res.status(400).json({message: "Košarica je prazna"});
+    }
+
+    let novi_id = narudzbe.at(-1).id + 1;
+    nova_narudzba.id = novi_id;
+    narudzbe.push(nova_narudzba);
+
+    return res.status(201).json({message: "Narudžba je uspješno poslana"});
+});
 
 export default router;

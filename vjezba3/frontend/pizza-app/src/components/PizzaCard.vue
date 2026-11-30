@@ -70,6 +70,13 @@ function formatVelicina(velicina) {
         {{ pizza.naziv }}
       </h3>
 
+      <RouterLink
+        :to="'/pizze/' + encodeURIComponent(pizza.naziv)"
+        class="mt-2 text-sm text-orange-500 hover:underline"
+      >
+        Pogledaj detalje
+      </RouterLink>
+
       <!-- Opis -->
       <p class="mt-2 text-sm text-slate-500">
         {{ pizza.opis }}
