@@ -576,5 +576,20 @@
       "jumbo": 19
     },
     "id": 35
+  },
+  {
+    "naziv": "Pizza Neznan",
+    "sastojci": [
+      "pomedor",
+      "sir",
+      "pršut"
+    ],
+    "image_url": null,
+    "cijene": {
+      "mala": 8,
+      "srednja": 11,
+      "jumbo": 19
+    },
+    "id": 36
   }
 ]
